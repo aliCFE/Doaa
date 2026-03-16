@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>موسوعة الأدعية</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Tajawal',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:linear-gradient(135deg,#0f172a,#1e293b,#020617);
+color:white;
+min-height:100vh;
+}
+
+/* HEADER */
+
+header{
+background:#0f172a;
+color:white;
+padding:25px 20px;
+text-align:center;
+position:sticky;
+top:0;
+z-index:1000;
+box-shadow:0 4px 20px rgba(0,0,0,0.4);
+}
+
+.logo{
+font-size:34px;
+font-weight:700;
+margin-bottom:15px;
+letter-spacing:1px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+justify-content:center;
+gap:8px;
+}
+
+nav a{
+background:#1e293b;
+color:white;
+padding:7px 14px;
+border-radius:20px;
+font-size:13px;
+transition:.25s;
+}
+
+nav a:hover{
+background:#38bdf8;
+transform:scale(1.05);
+}
+
+/* HERO */
+
+.hero{
+text-align:center;
+padding:80px 20px;
+background:radial-gradient(circle,#6366f1,#0f172a);
+}
+
+.hero h1{
+font-size:50px;
+margin-bottom:10px;
+}
+
+.hero p{
+opacity:.8;
+}
+
+#daily{
+margin-top:30px;
+background:rgba(255,255,255,0.1);
+padding:20px;
+border-radius:15px;
+backdrop-filter:blur(10px);
+max-width:500px;
+margin-inline:auto;
+}
+
+section{
+max-width:1100px;
+margin:auto;
+padding:70px 20px;
+scroll-margin-top:260px;
+}
+
+/* SEARCH */
+
+.search{
+max-width:700px;
+margin:30px auto;
+}
+
+.search input{
+width:100%;
+padding:15px;
+border-radius:25px;
+border:none;
+background:rgba(255,255,255,0.1);
+color:white;
+font-size:16px;
+outline:none;
+}
+
+.search input::placeholder{
+color:#cbd5f5;
+}
+
+/* SECTIONS */
+
+section{
+max-width:1100px;
+margin:auto;
+padding:60px 20px;
+}
+
+section h2{
+text-align:center;
+margin-bottom:30px;
+font-size:32px;
+}
+
+/* GRID */
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+/* CARD */
+
+.card{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(10px);
+border-radius:15px;
+padding:20px;
+line-height:1.9;
+position:relative;
+transition:.3s;
+border:1px solid rgba(255,255,255,0.1);
+}
+
+.card:hover{
+transform:translateY(-8px) scale(1.02);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
+}
+
+.card button{
+position:absolute;
+top:10px;
+left:10px;
+background:#38bdf8;
+border:none;
+color:white;
+padding:5px 9px;
+border-radius:10px;
+cursor:pointer;
+}
+
+.card button:hover{
+background:#22d3ee;
+}
+
+/* FAVORITES */
+
+.favorites{
+max-width:900px;
+margin:auto;
+padding:40px 20px;
+}
+
+.favorites h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:50px;
+opacity:.7;
+margin-bottom: 5%;
+}
+
+/* DARK MODE */
+
+body.dark{
+background:#f1f5f9;
+color:#0f172a;
+}
+
+body.dark header{
+background:white;
+}
+
+body.dark nav a{
+background:#e2e8f0;
+color:#0f172a;
+}
+
+body.dark .card{
+background:white;
+color:#0f172a;
+}
+
+body.dark input{
+background:white;
+color:#0f172a;
+}
+
+.first-dua-container{
+  display:flex;
+  justify-content:center;
+  margin-top:30px;
+}
+
+.first-dua{
+  background: linear-gradient(135deg, #6366f1, #38bdf8);
+  color: white;
+  padding: 25px 30px;
+  border-radius: 20px;
+  font-size: 18px;
+  line-height: 1.8;
+  max-width: 700px;
+  text-align: center;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+  backdrop-filter: blur(10px);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.first-dua:hover{
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.5);
+}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">📿 موسوعة الأدعية</div>
+
+<nav id="nav"></nav>
+
+<button onclick="toggleDark()">🌙</button>
+
+</header>
+
+<div class="hero">
+
+<div class="first-dua-container">
+  <div class="first-dua">
+    اللهم لا أعلم كيف لكنني أعلم أنك على كل شيء قدير، يا من تقول للشيء كن فيكون، غير حالي لأفضل حال يا الله عاجلا غير أجل
+  </div>
+</div>
+
+<h1>موسوعة الأدعية</h1>
+
+<p>أكثر من 250 دعاء في حياتك اليومية</p>
+
+<div id="daily"></div>
+
+</div>
+
+<div class="search">
+
+<input id="search" placeholder="🔎 ابحث عن دعاء">
+
+</div>
+
+<div class="favorites">
+
+<h2>❤️ المفضلة</h2>
+
+<div id="fav"></div>
+
+</div>
+
+<div id="sections"></div>
+
+<footer>
+
+صدقة جارية 🤍
+
+</footer>
+
+<script>
+
+/* ---------- DATA ---------- */
+
+const sections = [
+
+{title:"ذكر الله",duas:[
+"اللهم أعني على ذكرك و شكرك و حسن عبادتك",
+"اللهم اجعل لساني رطبا بذكرك",
+"اللهم ارزقني كثرة الذكر",
+"اللهم اجعلني من الذاكرين",
+"اللهم لا تجعلني من الغافلين",
+"اللهم اجعل ذكرك في قلبي",
+"اللهم ارزقني التسبيح",
+"اللهم ارزقني الحمد",
+"اللهم ارزقني الاستغفار",
+"اللهم اني اعوذ بك من قلب لا يخشع",
+"اللهم اجعلني من التوابين و اجعلني من المتطهرين"
+]},
+
+{title:"الزواج",duas:[
+"اللهم ارزقني زوجة و شريكة صالحة",
+"اللهم اجعل زواجي مباركا",
+"اللهم اجمع بيني وبين من أحب بالحلال",
+"اللهم ارزقني بيتا سعيدا",
+"اللهم اجعل زواجي طريقا للجنة",
+"اللهم اجعل بيننا المودة والرحمة",
+"اللهم بارك لي في زواجي",
+"اللهم اجعل حياتنا مليئة بالحب",
+"اللهم ارزقني زوجة تقربني منك",
+"اللهم ان كان من احب خير لي فيسر الزواج و ان لم يكن, فأجعل فيه خير و يسره",
+"اللهم قر اعيننا بزوجة صالحة و ذرية صالحة صالحة صالحة",
+"اللهم انا لا اعلم كيف و لكنني اعلم انك على كل شي قدير, اسالك ان ترزقني زوجة صالحة عاجلا غير اجل"
+]},
+
+{title:"الرزق",duas:[
+"اللهم ارزقني رزقا حلالا طيبا",
+"اللهم افتح لي أبواب رزقك",
+"اللهم بارك لي في مالي",
+"اللهم ارزقني من حيث لا أحتسب",
+"اللهم اغنني بفضلك عمن سواك",
+"اللهم اجعل رزقي واسعا",
+"اللهم ارزقني البركة",
+"اللهم يسر لي رزقي",
+"اللهم اجعل مالي حلالا",
+"اللهم ارزقني رزقا مباركا"
+]},
+
+{title:"المغفرة",duas:[
+"اللهم اغفر لي",
+"اللهم تب علي",
+"اللهم امح ذنوبي",
+"اللهم إنك عفو تحب العفو فاعف عني",
+"اللهم اجعلني من التوابين",
+"اللهم اغفر لي ولوالدي",
+"اللهم تجاوز عن سيئاتي",
+"اللهم طهر قلبي",
+"اللهم اغفر ذنوبي كلها",
+"اللهم ارحمني",
+"اللهم اغفر لي ذنبي كله, دقه و جله, اوله و اخره, علانيته و سرة, ما علمت منه و ما لم اعلم"
+]},
+
+{title:"العتق من النار",duas:[
+"اللهم أجرني من النار",
+"اللهم اعتق رقبتي و رقاب احبتي من النار",
+"اللهم نجني من النار",
+"اللهم باعد بيني وبين النار",
+"اللهم احفظني من عذاب النار",
+"اللهم اجعلني من أهل الجنة",
+"اللهم نجني يوم القيامة",
+"اللهم ظلني تحت عرشك",
+"اللهم اكتبني من الفائزين",
+"اللهم اجعل مصيري الجنة"
+]},
+
+{title:"تفريج الهم",duas:[
+"اللهم فرج همي",
+"اللهم اكشف كربي",
+"اللهم بدل حزني فرحا",
+"اللهم ارزقني الطمأنينة",
+"اللهم اجعل بعد العسر يسرا",
+"اللهم اذهب عني الحزن",
+"اللهم اشرح صدري",
+"اللهم يسر أمري",
+"اللهم اجعل قلبي مطمئنا",
+"اللهم اجعل الفرج قريبا"
+]},
+
+{title:"طلب العلم",duas:[
+"اللهم زدني علما",
+"اللهم ارزقني العلم النافع",
+"اللهم افتح علي فهمي",
+"اللهم اجعلني من العلماء",
+"اللهم وفقني في دراستي",
+"اللهم اجعل علمي نافعا",
+"اللهم ارزقني الفهم",
+"اللهم اجعلني متفوقا",
+"اللهم بارك في علمي",
+"اللهم اجعلني من أهل الحكمة"
+]},
+
+{title:"الوالدين",duas:[
+"اللهم اغفر لوالدي",
+"اللهم ارحم والدي",
+"اللهم اجعلني بارا بهما",
+"اللهم احفظهما",
+"اللهم ارزقهما الصحة",
+"اللهم اجزهما خيرا",
+"اللهم ارفع درجاتهما",
+"اللهم اجعلني سببا في سعادتهما",
+"اللهم اجعلني مطيعا لهما",
+"اللهم بارك في عمرهما",
+"يارب والدي لم يحرموني من شيء في الدنيا, فلا تحرمهم من الجنة في الاخرة و ادخلهم بلا حساب ولا سابق عذاب"
+]},
+
+{title:"الأولاد",duas:[
+"اللهم احفظ أولادي",
+"اللهم اجعلهم صالحين",
+"اللهم اجعلهم قرة عيني",
+"اللهم وفقهم",
+"اللهم احمهم من الشر",
+"اللهم اجعلهم من الناجحين",
+"اللهم ارزقهم العلم",
+"اللهم اجعلهم بارين",
+"اللهم احفظ مستقبلهم",
+"اللهم اجعلهم من عبادك الصالحين"
+]},
+
+{title:"السفر",duas:[
+"اللهم احفظني في سفري",
+"اللهم يسر لي السفر",
+"اللهم اجعل سفري آمنا",
+"اللهم احفظ طريقي",
+"اللهم ردني سالما",
+"اللهم اجعل سفري مباركا",
+"اللهم احفظني من الحوادث",
+"اللهم ارزقني السلامة",
+"اللهم سهل رحلتي",
+"اللهم احفظني أينما ذهبت"
+]},
+
+{title:"المرض",duas:[
+"اللهم اشفني",
+"اللهم اشف مرضانا",
+"اللهم عافني",
+"اللهم اجعل مرضي كفارة",
+"اللهم ارزقني الصحة",
+"اللهم خفف ألمي",
+"اللهم اجعل شفائي قريبا",
+"اللهم بارك في دوائي",
+"اللهم عافني في بدني",
+"اللهم اشف كل مريض"
+]}
+,
+
+{title:"التوبة",duas:[
+"اللهم تب علي توبة نصوحا",
+"اللهم تقبل توبتي",
+"اللهم اغسل ذنوبي",
+"اللهم طهر قلبي من الذنوب",
+"اللهم لا تجعلني من الغافلين",
+"اللهم ردني إليك ردا جميلا",
+"اللهم اهدني صراطك المستقيم",
+"اللهم ارزقني التوبة قبل الموت",
+"اللهم اجعلني من التوابين",
+"اللهم تقبل رجوعي إليك"
+]},
+
+{title:"الهداية",duas:[
+"اللهم اهدني فيمن هديت",
+"اللهم اهد قلبي",
+"اللهم ثبتني على الحق",
+"اللهم لا تضلني بعد إذ هديتني",
+"اللهم ارزقني الاستقامة",
+"اللهم اجعلني من المهتدين",
+"اللهم نور قلبي بالهداية",
+"اللهم دلني على الخير",
+"اللهم ارزقني طريق الصالحين",
+"اللهم اهدني لأحسن الأخلاق"
+]},
+
+{title:"السكينة",duas:[
+"اللهم أنزل السكينة في قلبي",
+"اللهم ارزقني الطمأنينة",
+"اللهم اهدأ قلبي بذكرك",
+"اللهم أذهب القلق عني",
+"اللهم املأ قلبي سلاما",
+"اللهم اجعلني مطمئنا بك",
+"اللهم ارزقني راحة البال",
+"اللهم اجعل قلبي ساكنا بذكرك",
+"اللهم اذهب التوتر عني",
+"اللهم ارزقني السكينة"
+]},
+
+{title:"التوفيق",duas:[
+"اللهم وفقني لما تحب",
+"اللهم اجعل التوفيق حليفي",
+"اللهم وفقني في حياتي",
+"اللهم يسر لي الخير",
+"اللهم اجعل النجاح نصيبي",
+"اللهم وفقني في عملي",
+"اللهم اجعلني موفقا",
+"اللهم افتح لي أبواب الخير",
+"اللهم سدد خطاي",
+"اللهم بارك في جهدي"
+]},
+
+{title:"الأصدقاء",duas:[
+"اللهم ارزقني الصحبة الصالحة",
+"اللهم اجعل أصدقائي من الصالحين",
+"اللهم ابعد عني رفقاء السوء",
+"اللهم اجعل صداقاتي خيرا",
+"اللهم اجعلني صديقا صالحا",
+"اللهم ارزقني من يعينني على طاعتك",
+"اللهم اجمعني بالصالحين",
+"اللهم بارك في أصدقائي",
+"اللهم احفظ صحبتي",
+"اللهم ارزقني من يذكرني بك"
+]},
+
+{title:"النجاح",duas:[
+"اللهم ارزقني النجاح",
+"اللهم اجعل النجاح حليفي",
+"اللهم وفقني لكل خير",
+"اللهم اجعلني من الناجحين",
+"اللهم بارك في جهدي",
+"اللهم اجعل تعبي مثمرا",
+"اللهم ارزقني التفوق",
+"اللهم افتح لي أبواب النجاح",
+"اللهم اجعلني من المتميزين",
+"اللهم سهل طريقي للنجاح"
+]},
+
+{title:"الحفظ",duas:[
+"اللهم احفظني من كل شر",
+"اللهم احفظ أهلي",
+"اللهم احفظ أحبتي",
+"اللهم احفظنا بعينك التي لا تنام",
+"اللهم احفظنا من كل سوء",
+"اللهم احفظنا من الفتن",
+"اللهم احفظنا في الليل والنهار",
+"اللهم احفظ ديننا",
+"اللهم احفظنا بحفظك",
+"اللهم كن لنا حافظا"
+]},
+ 
+{title:"قيام الليل",duas:[
+"اللهم أعني على قيام الليل",
+"اللهم ارزقني لذة مناجاتك في الليل",
+"اللهم اجعلني من أهل قيام الليل",
+"اللهم لا تحرمني قيام الليل",
+"اللهم اجعل لي نصيبا من قيام الليل",
+"اللهم وفقني لقيام الليل وقراءة القرآن",
+"اللهم اجعل قيام الليل نورا في قلبي",
+"اللهم اجعلني من الذين يقومون الليل خاشعين",
+"اللهم ارزقني الإخلاص في قيام الليل",
+"اللهم تقبل مني قيام الليل"
+]},
+
+{title:"الدعاء للنفس",duas:[
+"اللهم أصلح حالي كله",
+"اللهم اجعلني من عبادك الصالحين",
+"اللهم ارزقني قلبا سليما",
+"اللهم حسن أخلاقي",
+"اللهم اجعلني قريبا منك",
+"اللهم ارزقني الإخلاص في القول والعمل",
+"اللهم طهر قلبي من النفاق",
+"اللهم ارزقني حبك وحب من يحبك",
+"اللهم اجعلني من أهل القرآن",
+"اللهم ارزقني حسن الخاتمة"
+]},
+
+{title:"القلب",duas:[
+"اللهم طهر قلبي",
+"اللهم نق قلبي من الحقد",
+"اللهم املأ قلبي إيمانا",
+"اللهم اجعل قلبي نقيا",
+"اللهم ارزقني قلبا سليما",
+"اللهم اجعل قلبي خاشعا",
+"اللهم نور قلبي",
+"اللهم اجعل قلبي معلقا بك",
+"اللهم ثبت قلبي على دينك",
+"اللهم أصلح قلبي"
+]},
+
+{title:"الآخرة",duas:[
+"اللهم اجعل الآخرة خيرا لي",
+"اللهم اجعل قبري روضة من رياض الجنة",
+"اللهم هون علي سكرات الموت",
+"اللهم ارزقني حسن الخاتمة",
+"اللهم ثبتني عند السؤال",
+"اللهم اجعلني من أهل الجنة",
+"اللهم نجني من عذاب القبر",
+"اللهم ارزقني الفردوس الأعلى",
+"اللهم اجعل عملي خالصا",
+"اللهم اجعل خاتمتي حسنة"
+]},
+
+{title:"البيت",duas:[
+"اللهم بارك في بيتي",
+"اللهم اجعل بيتي عامرا بذكرك",
+"اللهم اجعل بيتي سكينة",
+"اللهم احفظ بيتي من الشر",
+"اللهم اجعل بيتي بيت خير",
+"اللهم بارك في أهلي",
+"اللهم اجعل بيتي بيت طاعة",
+"اللهم احفظ أسرتي",
+"اللهم اجعل بيتنا مطمئنا",
+"اللهم اجعل البركة في منزلنا",
+"اللهم ارزقني زوجة صالحة في بيتي"
+]},
+
+{title:"القضاء",duas:[
+"اللهم ارضني بقضائك",
+"اللهم اجعلني راضيا بقدرك",
+"اللهم اختر لي الخير",
+"اللهم قدر لي الخير",
+"اللهم ارضني بما كتبت",
+"اللهم اجعل قدري خيرا",
+"اللهم لا تعترض نفسي على قضائك",
+"اللهم اجعلني راضيا مطمئنا",
+"اللهم حسن اختياري",
+"اللهم اجعل عاقبة أمري خيرا"
+]},
+
+{title:"البركة",duas:[
+"اللهم بارك لي في وقتي",
+"اللهم بارك لي في مالي",
+"اللهم بارك لي في عملي",
+"اللهم بارك لي في عمري",
+"اللهم اجعل البركة في حياتي",
+"اللهم بارك لي في أهلي",
+"اللهم بارك لي في علمي",
+"اللهم بارك لي في صحتي",
+"اللهم بارك لي في رزقي",
+"اللهم اجعل البركة تملأ حياتي"
+]},
+
+{title:"المسلمين",duas:[
+"اللهم انصر المسلمين",
+"اللهم ارفع عن المسلمين البلاء",
+"اللهم وحد صف المسلمين",
+"اللهم احفظ المسلمين",
+"اللهم اغفر للمسلمين",
+"اللهم ارحم المسلمين",
+"اللهم انصر المظلومين",
+"اللهم أصلح حال المسلمين",
+"اللهم اجمع كلمة المسلمين",
+"اللهم اجعلنا من الصالحين"
+]}
+
+]
+
+/* ---------- GENERATE ---------- */
+
+const nav = document.getElementById("nav")
+const sectionsDiv = document.getElementById("sections")
+
+sections.forEach((s,i)=>{
+
+let id="s"+i
+
+nav.innerHTML+=`<a href="#${id}">${s.title}</a>`
+
+let html=`<section id="${id}">
+<h2>${s.title}</h2>
+<div class="grid">`
+
+s.duas.forEach(d=>{
+html+=`<div class="card">${d}<button onclick="fav('${d}')">⭐</button></div>`
+})
+
+html+=`</div></section>`
+
+sectionsDiv.innerHTML+=html
+
+})
+
+/* ---------- FAVORITES ---------- */
+
+let favs=JSON.parse(localStorage.getItem("fav")||"[]")
+
+function fav(d){
+
+if(!favs.includes(d)){
+favs.push(d)
+localStorage.setItem("fav",JSON.stringify(favs))
+renderFav()
+}
+
+}
+
+function renderFav(){
+
+const favDiv=document.getElementById("fav")
+favDiv.innerHTML=""
+
+favs.forEach((d,i)=>{
+favDiv.innerHTML+=`
+<div class="card">
+${d}
+<button onclick="removeFav(${i})">❌</button>
+</div>`
+})
+
+}
+
+function removeFav(i){
+
+favs.splice(i,1)
+
+localStorage.setItem("fav",JSON.stringify(favs))
+
+renderFav()
+
+}
+
+renderFav()
+
+/* ---------- SEARCH ---------- */
+
+document.getElementById("search").addEventListener("input", e => {
+
+let v = e.target.value
+
+document.querySelectorAll("section").forEach(section => {
+
+let cards = section.querySelectorAll(".card")
+let visible = false
+
+cards.forEach(c => {
+
+if(c.innerText.includes(v)){
+c.style.display="block"
+visible = true
+}else{
+c.style.display="none"
+}
+
+})
+
+section.style.display = visible ? "block" : "none"
+
+})
+
+})
+
+/* ---------- DARK MODE ---------- */
+
+function toggleDark(){
+document.body.classList.toggle("dark")
+}
+
+/* ---------- DAILY DUA ---------- */
+/* ---------- DAILY DUA ---------- */
+
+function getAllDuas(){
+let all=[]
+sections.forEach(s=>{
+s.duas.forEach(d=>all.push(d))
+})
+return all
+}
+
+function dailyDua(){
+
+const all = getAllDuas()
+
+const today = new Date().toDateString()
+
+let saved = JSON.parse(localStorage.getItem("dailyDua"))
+
+if(!saved || saved.date !== today){
+
+let random = all[Math.floor(Math.random()*all.length)]
+
+saved = {
+date: today,
+dua: random
+}
+
+localStorage.setItem("dailyDua",JSON.stringify(saved))
+
+}
+
+document.getElementById("daily").innerHTML =
+`<h3 style="margin-top:20px">🌙 دعاء اليوم</h3>
+<div style="margin-top:10px;font-size:18px">${saved.dua}</div>`
+
+}
+
+dailyDua()
+
+</script>
+
+</body>
+</html>
